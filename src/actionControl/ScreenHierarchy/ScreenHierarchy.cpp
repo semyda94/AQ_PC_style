@@ -43,8 +43,8 @@ void setupScreens()
 
     ActiveScreen = LoadingScreen;
 
-    Serial.print("Loading first screen ");
-    Serial.println(ActiveScreen->name);
+    Serial1.print("Loading first screen ");
+    Serial1.println(ActiveScreen->name);
 
     ActiveScreen->onLoadScreen();
 }

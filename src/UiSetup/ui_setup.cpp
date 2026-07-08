@@ -42,26 +42,26 @@ void tft_ui_setup(void)
   String LVGL_Arduino = "Hello Arduino! ";
   LVGL_Arduino += String('V') + lv_version_major() + "." + lv_version_minor() + "." + lv_version_patch();
 
-  Serial.println( LVGL_Arduino );
-  Serial.println( "I am LVGL_Arduino" );
+  Serial1.println( LVGL_Arduino );
+  Serial1.println( "I am LVGL_Arduino" );
 
   lv_init();
 
-  Serial.println( "LV Init done" );
+  Serial1.println( "LV Init done" );
 
   // Add delay and error checking for TFT initialization
   delay(100);
   
   // Print TFT configuration for debugging
-  Serial.println("TFT Configuration:");
-  Serial.print("Screen Width: "); Serial.println(ScreenWidth);
-  Serial.print("Screen Height: "); Serial.println(ScreenHeight);
+  Serial1.println("TFT Configuration:");
+  Serial1.print("Screen Width: "); Serial1.println(ScreenWidth);
+  Serial1.print("Screen Height: "); Serial1.println(ScreenHeight);
   
   tft.begin();  
-  tft.setRotation( 1 ); /* Landscape orientation, 3-flipped 1 -normal */
+  tft.setRotation( 3 ); /* Landscape orientation, 3-flipped 1 -normal */
   // tft.setRotation( 4 ); /*Round*/
 
-  Serial.println( "TFT begin done" );
+  Serial1.println( "TFT begin done" );
 
   /*Initialize the (dummy) input device driver*/
   static lv_indev_drv_t indev_drv;
@@ -70,20 +70,19 @@ void tft_ui_setup(void)
   // indev_drv.read_cb = my_touchpad_read;
   lv_indev_drv_register( &indev_drv );
     
-  Serial.println( "TFT Setup done" );
+  Serial1.println( "TFT Setup done" );
 
   // Check heap after TFT init
-  Serial.print("Free heap after TFT init: ");
-  Serial.println(ESP.getFreeHeap());
+  Serial1.print("Free heap after TFT init: ");
+  Serial1.println(ESP.getFreeHeap());
   
   lv_disp_draw_buf_init( &draw_buf, buf, NULL, ScreenWidth * ScreenHeight / 20 );
   
-  Serial.println( "LV Draw buf init done" );
+  Serial1.println( "LV Draw buf init done" );
   
   // Check heap after buffer init
-  Serial.print("Free heap after buffer init: ");
-  Serial.println(ESP.getFreeHeap());
-
+  Serial1.print("Free heap after buffer init: ");
+  Serial1.println(ESP.getFreeHeap());
   /*Initialize the display*/
   static lv_disp_drv_t disp_drv;
   lv_disp_drv_init( &disp_drv );

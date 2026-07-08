@@ -24,40 +24,40 @@ void printDateTime(const DateTime& dt) {
            "%04d-%02d-%02d %02d:%02d:%02d",
            dt.year(), dt.month(), dt.day(),
            dt.hour(), dt.minute(), dt.second());
-  Serial.println(buf);
+  Serial1.println(buf);
 }
 
 void setupDateTime(void)
 {
-    Serial.println("========== BEGIN DATE TIME SETUP ==========");
+    Serial1.println("========== BEGIN DATE TIME SETUP ==========");
 
     // Init RTC
     if (!rtc.begin()) {
-        Serial.println("ERROR: DS3231 not found");
+        Serial1.println("ERROR: DS3231 not found");
         while (true) delay(1000);
     }
 
     if (rtc.lostPower()) {
-        Serial.println("RTC lost power, setting time from compile time");
+        Serial1.println("RTC lost power, setting time from compile time");
         rtc.adjust(DateTime(F(__DATE__), F(__TIME__)));
     }
 
     DateTime now = rtc.now();
-    Serial.print("Current RTC time: ");
+    Serial1.print("Current RTC time: ");
     printDateTime(now);
 
     clock_set_time(now.hour(), now.minute());
     calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
 
 
-    Serial.println("========== END DATE TIME SETUP ==========");
+    Serial1.println("========== END DATE TIME SETUP ==========");
 }
 
 void setupDateTime(DateTime &now) {
-    Serial.println("Setting RTC date time from new configuration");
+    Serial1.println("Setting RTC date time from new configuration");
     rtc.adjust(now);
 
-    Serial.print("New RTC time: ");
+    Serial1.print("New RTC time: ");
     printDateTime(now);
 
     clock_set_time(now.hour(), now.minute());
@@ -67,7 +67,7 @@ void setupDateTime(DateTime &now) {
 void dateTimeControl(void* pvParameters) 
 {
     
-    Serial.println("========== BEGIN DATE TIME CYCLE ==========");
+    Serial1.println("========== BEGIN DATE TIME CYCLE ==========");
 
     uint8_t lastDayChecked = -1;
 
@@ -76,7 +76,7 @@ void dateTimeControl(void* pvParameters)
         DateTime now = rtc.now();
 
         if (now.second() == 0)  {
-            Serial.printf("Date: %04d-%02d-%02d  Time: %02d:%02d:%02d\n",
+            Serial1.printf("Date: %04d-%02d-%02d  Time: %02d:%02d:%02d\n",
                           now.year(),
                           now.month(),
                           now.day(),
@@ -88,7 +88,7 @@ void dateTimeControl(void* pvParameters)
 
 
             if (now.day() != lastDayChecked) {
-                Serial.println("Updating calendar table for new day...");
+                Serial1.println("Updating calendar table for new day...");
                 
                 lastDayChecked = now.day();
                 calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
@@ -98,7 +98,7 @@ void dateTimeControl(void* pvParameters)
         delay(1000);
     }
 
-  Serial.println("========== END DATE TIME CYCLE ==========");
+  Serial1.println("========== END DATE TIME CYCLE ==========");
 }
 
 const char* monthToShortName(int tm_mon)
