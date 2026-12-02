@@ -20,15 +20,10 @@ int ArduinoLED = 18;
     - Sensors
  --------------------------------------------------------------------------*/
 void setup() {
-
-  //Switch on LED for init
-  pinMode(ArduinoLED, OUTPUT);
-  digitalWrite(ArduinoLED, LOW);
-
   
-  Serial.begin(115200);
+  // Serial.begin(115200);
 
-  // Serial1.begin(115200, SERIAL_8N1, 44, 43);  
+  Serial1.begin(115200, SERIAL_8N1, 44, 43);  
 
   char tempBuff[20];
 
@@ -36,36 +31,36 @@ void setup() {
   Wire.begin(8, 9);
   Wire.setClock(100000);
 
-  // Serial.println("Scanning I2C...");
+  Serial1.println("Scanning I2C...");
 
-  // for (uint8_t addr = 1; addr < 127; addr++) {
-  //   Wire.beginTransmission(addr);
-  //   uint8_t err = Wire.endTransmission();
-  //   if (err == 0) {
-  //     Serial.printf("Found: 0x%02X\n", addr);
-  //   }
-  //   delay(2);
-  // }
-
-  DeviceConfigV1 cfg;
-
-  if (loadConfig(cfg)) {
-    Serial.println("Config loaded from AT24C32 ✅");
-    printConfig(cfg);
-
-    // cfg.isConfigured = 0; // mark as not configured for testing
-    // saveConfig(cfg);
-    // Serial.println("Marked config as not configured for testing ❌");
-  } else {
-    Serial.println("No valid config found (first boot) ⚠️ Creating defaults...");
-
-    memset(&cfg, 0, sizeof(cfg));
-    cfg.isConfigured = 0; // first boot
-    cfg.theme = 0;        // default theme
-
-    if (saveConfig(cfg)) Serial.println("Default config saved ✅");
-    else Serial.println("Failed to save config ❌");
+  for (uint8_t addr = 1; addr < 127; addr++) {
+    Wire.beginTransmission(addr);
+    uint8_t err = Wire.endTransmission();
+    if (err == 0) {
+      Serial1.printf("Found: 0x%02X\n", addr);
+    }
+    delay(2);
   }
+
+  // DeviceConfigV1 cfg;
+
+  // if (loadConfig(cfg)) {
+  //   Serial1.println("Config loaded from AT24C32 ✅");
+  //   printConfig(cfg);
+
+  //   // cfg.isConfigured = 0; // mark as not configured for testing
+  //   // saveConfig(cfg);
+  //   // Serial1.println("Marked config as not configured for testing ❌");
+  // } else {
+  //   Serial1.println("No valid config found (first boot) ⚠️ Creating defaults...");
+
+  //   memset(&cfg, 0, sizeof(cfg));
+  //   cfg.isConfigured = 0; // first boot
+  //   cfg.theme = 0;        // default theme
+
+  //   if (saveConfig(cfg)) Serial1.println("Default config saved ✅");
+  //   else Serial1.println("Failed to save config ❌");
+  // }
 
   tft_ui_setup();
 
@@ -73,7 +68,7 @@ void setup() {
 
   setupActionButtons();
 
-  setupDateTime();
+  // setupDateTime();
 
   xTaskCreatePinnedToCore (
     amimationLoop,     // Function to implement the task
@@ -111,14 +106,14 @@ void setup() {
 
   delay(2000);
 
-  if (!cfg.isConfigured) {
-    ActiveScreen->focusForm("DateTimeSetupForm");
-  }
+  // if (!cfg.isConfigured) {
+    // ActiveScreen->focusForm("DateTimeSetupForm");
+  // }
 
-  while (ActiveScreen->focusedForm != NULL)
-  {
-    delay(1000);
-  }
+  // while (ActiveScreen->focusedForm != NULL)
+  // {
+  //   delay(1000);
+  // }
 
   delay(1000);
 
@@ -127,15 +122,15 @@ void setup() {
 
   delay(2000);
 
-  if (!cfg.isConfigured) {
-    ActiveScreen->focusForm("NetworkSetupForm");
-  }
+  // if (!cfg.isConfigured) {
+    // ActiveScreen->focusForm("NetworkSetupForm");
+  // }
 
 
-  while (ActiveScreen->focusedForm != NULL)
-  {
-    delay(1000);
-  }
+  // while (ActiveScreen->focusedForm != NULL)
+  // {
+  //   delay(1000);
+  // }
 
   delay(2000);
 

@@ -7,10 +7,10 @@
 ///////////////////// VARIABLES DECLARATION ////////////////////
 
 //Button
-int Button1Pin = 7;
-int Button2Pin = 6;
-int Button3Pin = 5;
-int Button4Pin = 4;
+int Button1Pin = 4;
+int Button2Pin = 5;
+int Button3Pin = 6;
+int Button4Pin = 7;
 
 // Variables will change:
 int lastState1 = HIGH; // the previous state from the input pin
