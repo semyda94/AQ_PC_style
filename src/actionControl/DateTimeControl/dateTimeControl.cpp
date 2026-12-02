@@ -46,8 +46,8 @@ void setupDateTime(void)
     Serial.print("Current RTC time: ");
     printDateTime(now);
 
-    // clock_set_time(now.hour(), now.minute());
-    // calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
+    clock_set_time(now.hour(), now.minute());
+    calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
 
 
     Serial.println("========== END DATE TIME SETUP ==========");
@@ -60,8 +60,8 @@ void setupDateTime(DateTime &now) {
     Serial.print("New RTC time: ");
     printDateTime(now);
 
-    // clock_set_time(now.hour(), now.minute());
-    // calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
+    clock_set_time(now.hour(), now.minute());
+    calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
 }
 
 void dateTimeControl(void* pvParameters) 
@@ -84,16 +84,16 @@ void dateTimeControl(void* pvParameters)
                           now.minute(),
                           now.second());
 
-        //     clock_set_time(now.hour(), now.minute());
+            clock_set_time(now.hour(), now.minute());
 
 
             if (now.day() != lastDayChecked) {
                 Serial.println("Updating calendar table for new day...");
                 
-        //         lastDayChecked = now.day();
-        //         calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
-        //     }
-        // }
+                lastDayChecked = now.day();
+                calendar_table_set_month(g_calendar_table, now.year(), now.month(), now.day());
+            }
+        }
     
         delay(1000);
     }

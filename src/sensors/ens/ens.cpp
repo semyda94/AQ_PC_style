@@ -54,10 +54,10 @@ void getAqiCo2(void)
         Serial1.print("AQI: ");Serial1.print(ens160.getAQI());Serial1.print("\t");
         Serial1.print("TVOC: ");Serial1.print(ens160.getTVOC());Serial1.print("ppb\t");
         Serial1.print("eCO2: ");Serial1.print(ens160.geteCO2());Serial1.print("ppm\t");
-        Serial1.print("R HP0: ");Serial1.print(ens160.getHP0());Serial1.print("Ohm\t");
-        Serial1.print("R HP1: ");Serial1.print(ens160.getHP1());Serial1.print("Ohm\t");
-        Serial1.print("R HP2: ");Serial1.print(ens160.getHP2());Serial1.print("Ohm\t");
-        Serial1.print("R HP3: ");Serial1.print(ens160.getHP3());Serial1.println("Ohm");
+        // Serial1.print("R HP0: ");Serial1.print(ens160.getHP0());Serial1.print("Ohm\t");
+        // Serial1.print("R HP1: ");Serial1.print(ens160.getHP1());Serial1.print("Ohm\t");
+        // Serial1.print("R HP2: ");Serial1.print(ens160.getHP2());Serial1.print("Ohm\t");
+        // Serial1.print("R HP3: ");Serial1.print(ens160.getHP3());Serial1.println("Ohm");
 
         uint8_t aqi = ens160.getAQI();
         uint16_t eco = ens160.geteCO2();

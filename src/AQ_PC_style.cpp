@@ -46,12 +46,12 @@ void setup() {
   DeviceConfigV1 cfg;
 
   if (loadConfig(cfg)) {
-    Serial.println("Config loaded from AT24C32 ✅");
+    Serial1.println("Config loaded from AT24C32 ✅");
     printConfig(cfg);
 
-    // cfg.isConfigured = 0; // mark as not configured for testing
-    // saveConfig(cfg);
-    // Serial1.println("Marked config as not configured for testing ❌");
+    cfg.isConfigured = 0; // mark as not configured for testing
+    saveConfig(cfg);
+    Serial1.println("Marked config as not configured for testing ❌");
   } else {
     Serial1.println("No valid config found (first boot) ⚠️ Creating defaults...");
 
@@ -59,8 +59,8 @@ void setup() {
   //   cfg.isConfigured = 0; // first boot
   //   cfg.theme = 0;        // default theme
 
-    if (saveConfig(cfg)) Serial.println("Default config saved ✅");
-    else Serial.println("Failed to save config ❌");
+    if (saveConfig(cfg)) Serial1.println("Default config saved ✅");
+    else Serial1.println("Failed to save config ❌");
   }
 
   tft_ui_setup();
@@ -69,7 +69,7 @@ void setup() {
 
   setupActionButtons();
 
-  // setupDateTime();
+  setupDateTime();
 
   xTaskCreatePinnedToCore (
     amimationLoop,     // Function to implement the task
@@ -108,7 +108,7 @@ void setup() {
   delay(2000);
 
   // if (!cfg.isConfigured) {
-    // ActiveScreen->focusForm("DateTimeSetupForm");
+  //   ActiveScreen->focusForm("DateTimeSetupForm");
   // }
 
   // while (ActiveScreen->focusedForm != NULL)
@@ -116,15 +116,15 @@ void setup() {
   //   delay(1000);
   // }
 
-  delay(1000);
+  // delay(1000);
 
-  snprintf (tempBuff, sizeof(tempBuff), "Connecting WiFi");
-  lv_label_set_text(ui_LoadingStatusLabel, tempBuff );
+  // snprintf (tempBuff, sizeof(tempBuff), "Connecting WiFi");
+  // lv_label_set_text(ui_LoadingStatusLabel, tempBuff );
 
-  delay(2000);
+  // delay(2000);
 
   // if (!cfg.isConfigured) {
-    // ActiveScreen->focusForm("NetworkSetupForm");
+  //   ActiveScreen->focusForm("NetworkSetupForm");
   // }
 
 
