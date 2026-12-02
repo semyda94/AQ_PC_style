@@ -24,6 +24,7 @@ void setup() {
   // Serial.begin(115200);
 
   Serial1.begin(115200, SERIAL_8N1, 44, 43);  
+  
 
   char tempBuff[20];
 
@@ -42,25 +43,25 @@ void setup() {
     delay(2);
   }
 
-  // DeviceConfigV1 cfg;
+  DeviceConfigV1 cfg;
 
-  // if (loadConfig(cfg)) {
-  //   Serial1.println("Config loaded from AT24C32 ✅");
-  //   printConfig(cfg);
+  if (loadConfig(cfg)) {
+    Serial.println("Config loaded from AT24C32 ✅");
+    printConfig(cfg);
 
-  //   // cfg.isConfigured = 0; // mark as not configured for testing
-  //   // saveConfig(cfg);
-  //   // Serial1.println("Marked config as not configured for testing ❌");
-  // } else {
-  //   Serial1.println("No valid config found (first boot) ⚠️ Creating defaults...");
+    // cfg.isConfigured = 0; // mark as not configured for testing
+    // saveConfig(cfg);
+    // Serial1.println("Marked config as not configured for testing ❌");
+  } else {
+    Serial1.println("No valid config found (first boot) ⚠️ Creating defaults...");
 
   //   memset(&cfg, 0, sizeof(cfg));
   //   cfg.isConfigured = 0; // first boot
   //   cfg.theme = 0;        // default theme
 
-  //   if (saveConfig(cfg)) Serial1.println("Default config saved ✅");
-  //   else Serial1.println("Failed to save config ❌");
-  // }
+    if (saveConfig(cfg)) Serial.println("Default config saved ✅");
+    else Serial.println("Failed to save config ❌");
+  }
 
   tft_ui_setup();
 

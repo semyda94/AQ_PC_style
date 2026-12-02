@@ -3,7 +3,6 @@
 
 #include <Arduino.h>
 #include "../../ExternalLibs/ScioSense_ENS160/src/ScioSense_ENS160.h"
-#include "../../ui/ui.h"
 
 void setupEns(void);
 void getAqiCo2(void);
