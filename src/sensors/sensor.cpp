@@ -25,14 +25,22 @@ void setupSensors(void)
   Serial1.println("========== END SENSORS SETUP ==========");
 }
 
-void sensorMeasurements(void* pvParameters) 
+void sensorMeasurements(void* pvParameters)
 {
-    
+  bool firstBmeRead = true;
+  unsigned long lastBmeRead = 0;
+
   while (1) {
     Serial1.println("========== BEGIN SENSORS MEASUREMENTS ==========");
 
     getAqiCo2();
-    getTemperatureAndHumidity();
+
+    // BME280 is read less often than the loop runs, to keep it from self-heating
+    if (firstBmeRead || millis() - lastBmeRead >= BME_READ_INTERVAL_MS) {
+      getTemperatureAndHumidity();
+      lastBmeRead = millis();
+      firstBmeRead = false;
+    }
 
     // getAqi();
 
