@@ -3,6 +3,7 @@
 #include <Wire.h>
 
 #include "UiSetup/ui_setup.h"
+#include "ui/ui_custom/ui_theme.h"
 #include "sensors/sensors.h"
 #include "services/configurationStorage.h"
 #include "actionControl/actionControl.h"
@@ -50,8 +51,10 @@ void setup() {
     printConfig(cfg);
 
     cfg.isConfigured = 0; // mark as not configured for testing
+    cfg.theme = THEME_ALT; // switch to the alternative theme for testing
     saveConfig(cfg);
     Serial1.println("Marked config as not configured for testing ❌");
+    Serial1.println("Switched theme to alternative for testing");
   } else {
     Serial1.println("No valid config found (first boot) ⚠️ Creating defaults...");
 
@@ -64,6 +67,9 @@ void setup() {
   }
 
   tft_ui_setup();
+
+  // Apply the saved theme before the LVGL task starts drawing
+  ui_theme_apply(cfg.theme);
 
   setupScreens();
 

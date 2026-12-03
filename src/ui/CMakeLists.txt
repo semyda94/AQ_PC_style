@@ -26,6 +26,23 @@ SET(SOURCES ui_LoadingScreen.c
     ui_img_networkicon_png.c
     ui_img_appearenceicon_png.c
     ui_img_datetimeicon_png.c
-    ui_img_enterbuttonactive_png.c)
+    ui_img_enterbuttonactive_png.c
+    ui_img_appearenceiconalt_png.c
+    ui_img_datetimeiconalt_png.c
+    ui_img_datetimescreenmainframealt_png.c
+    ui_img_datetimesettingsalt_png.c
+    ui_img_datetimetabactivealt_png.c
+    ui_img_datetimetabinactivealt_png.c
+    ui_img_default_screenalt_png.c
+    ui_img_enterbuttonactivealt_png.c
+    ui_img_hometabactivealt_png.c
+    ui_img_hometabinactivealt_png.c
+    ui_img_initialnetworksettingalt_png.c
+    ui_img_networkiconalt_png.c
+    ui_img_nextbuttonactivealt_png.c
+    ui_img_previousbuttonactivealt_png.c
+    ui_img_settingstabactivealt_png.c
+    ui_img_settingstabinactivealt_png.c
+    ui_img_temphummainframealt_png.c)
 
 add_library(ui ${SOURCES})

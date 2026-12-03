@@ -17,7 +17,7 @@ struct ConfigHeader {
 
 struct DeviceConfigV1 {
   uint8_t  isConfigured;  // 0 = first boot, 1 = configured
-  uint8_t  theme;         // 0=light,1=dark,... (your choice)
+  uint8_t  theme;         // UiTheme: 0 = default, 1 = alternative (see ui/ui_custom/ui_theme.h)
   char     wifiSsid[32];
   char     wifiPass[64];
 };
